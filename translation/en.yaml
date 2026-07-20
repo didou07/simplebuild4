@@ -354,6 +354,7 @@ te_post_command: "Post deploy commands"
 
 # Notifications / Messages
 no_target_selected: "No target selected"
+no_targets_hint: "No target selected\nPress [b]F10[/b] to create a new target to get started."
 no_toolchain_selected: "No toolchain selected"
 no_repo_selected: "No repo selected"
 target_deleted: "Target '{name}' deleted"

@@ -376,10 +376,11 @@ class AndroidNdkCustomizeModal(ModalScreen[Optional[AndroidNdkConfig]]):
 
                 self.app.call_from_thread(on_done)
             except Exception as e:
+                err_msg = str(e)
                 def on_err():
                     try:
                         self.query_one("#andk-install", Button).disabled = False
-                        self.query_one("#andk-status", Static).update(f"[red]Failed: {e}[/red]")
+                        self.query_one("#andk-status", Static).update(f"[red]Failed: {err_msg}[/red]")
                     except Exception:
                         pass
                 self.app.call_from_thread(on_err)

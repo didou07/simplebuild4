@@ -688,12 +688,13 @@ class OeSdkCustomizeModal(ModalScreen[Optional[OeSdkConfig]]):
                         self.notify(f"{action} failed: {last_err}", severity="error", timeout=10)
                 self.app.call_from_thread(on_done)
             except Exception as e:
+                err_msg = str(e)
                 def on_err():
                     try:
                         self.query_one("#oesdk-clone", Button).disabled = False
                     except Exception:
                         pass
-                    self.notify(f"Failed: {e}", severity="error", timeout=10)
+                    self.notify(f"Failed: {err_msg}", severity="error", timeout=10)
                 self.app.call_from_thread(on_err)
 
         threading.Thread(target=do_work, daemon=True).start()

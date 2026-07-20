@@ -354,6 +354,7 @@ te_post_command: "Comandi post-deploy"
 
 # Notifications / Messages
 no_target_selected: "Nessun target selezionato"
+no_targets_hint: "Nessun target selezionato\nPremi [b]F10[/b] per creare un nuovo target."
 no_toolchain_selected: "Nessuna toolchain selezionata"
 no_repo_selected: "Nessun repository selezionato"
 target_deleted: "Target '{name}' eliminato"

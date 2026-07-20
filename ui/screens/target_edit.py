@@ -1380,19 +1380,6 @@ class TargetEditScreen(Screen):
         except Exception:
             pass
 
-    def on_input_blurred(self, event) -> None:
-        """Normalize the oscam binary path on blur."""
-        try:
-            if event.input.id == "t-oscamname":
-                normalized, err = self._normalize_binary_path(event.input.value)
-                if err:
-                    self.notify(err, severity="warning")
-                    return
-                if normalized != event.input.value:
-                    event.input.value = normalized
-        except Exception:
-            pass
-
     def _open_upx_picker(self, target_input_id: str = "t-upx-binary") -> None:
         """Open file picker dialog to select UPX binary."""
         from ui.screens.toolchains import FilePickerScreen
@@ -1578,6 +1565,17 @@ class TargetEditScreen(Screen):
             iid = event.input.id or ""
         except Exception:
             return
+        # Normalize the oscam binary path on blur.
+        if iid == "t-oscamname":
+            try:
+                normalized, err = self._normalize_binary_path(event.input.value)
+                if err:
+                    self.notify(err, severity="warning")
+                    return
+                if normalized != event.input.value:
+                    event.input.value = normalized
+            except Exception:
+                pass
         # Common UPX binary path validation — runs when focus leaves
         # the field (or on Enter), not on every keystroke, so typing
         # an absolute path doesn't spam "not found" warnings char by

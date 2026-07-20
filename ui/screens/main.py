@@ -85,8 +85,7 @@ class MainScreen(Screen):
             info_box.tooltip = t("re_status_toggle_tt")
             with info_box:
                 yield Static(
-                    "  [bold]No target selected[/bold]\n"
-                    "  Create a new target to get started.",
+                    self._no_target_message(),
                     id="info-text",
                 )
 
@@ -184,6 +183,13 @@ class MainScreen(Screen):
         if isinstance(tbl, S4DataTable) and tbl.id and tbl.id.startswith("tbl-art-"):
             tbl.mark_row(event.cursor_row)
 
+    @staticmethod
+    def _no_target_message() -> str:
+        """Empty-state message shown when no target is selected — includes
+        the F10 hint so new users know how to get started."""
+        title, _, hint = t("no_targets_hint").partition("\n")
+        return f"  [bold]{title}[/bold]\n  {hint}" if hint else f"  [bold]{title}[/bold]"
+
     def _load_targets(self) -> list[tuple[str, str]]:
         """Load available targets from disk."""
         paths = self.app.paths
@@ -221,10 +227,7 @@ class MainScreen(Screen):
             info_box.border_title = t("settings_title")
             target = self._current_selected_target()
             if target is None:
-                self.query_one("#info-text", Static).update(
-                    "  [bold]No target selected[/bold]\n"
-                    "  Create a new target to get started."
-                )
+                self.query_one("#info-text", Static).update(self._no_target_message())
             else:
                 self._update_info(target)
         try:
@@ -655,10 +658,7 @@ class MainScreen(Screen):
                 return
         path.unlink(missing_ok=True)
         self._refresh_targets()
-        self.query_one("#info-text", Static).update(
-            "  [bold]No target selected[/bold]\n"
-            "  Create a new target to get started."
-        )
+        self.query_one("#info-text", Static).update(self._no_target_message())
         self.notify(t("target_deleted", name=target.name), severity="warning")
 
     _building = False
