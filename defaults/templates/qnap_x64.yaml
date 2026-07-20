@@ -1,0 +1,16 @@
+name: qnap_x64
+description: QNAP x64 devices
+exclude_from_automation: true
+builder: crosstool-ng
+arch: x86_64
+
+prefix: x86_64-qnap-linux-gnu-
+sysroot: x86_64-qnap-linux-gnu/sysroot
+cflags: ""
+ldflags: ""
+machines: ""
+
+config: qnap_x64.config
+
+# Comment out to keep CT_LOCAL_TARBALLS_DIR from the .config.
+download_location: data/downloads
